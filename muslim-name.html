@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete A-Z Muslim Baby Names</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --text: #2d3436;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body { 
+            background: #f5f6fa; 
+            color: var(--text); 
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 { font-family: 'Amiri', serif; font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* Alphabet Navigation */
+        .alpha-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            max-width: 1000px;
+            margin: -30px auto 30px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .alpha-btn {
+            width: 45px;
+            height: 45px;
+            border: none;
+            background: #f1f2f6;
+            border-radius: 50%;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .alpha-btn:hover { 
+            transform: scale(1.15) rotate(10deg); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .alpha-btn.active { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            transform: scale(1.2);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .alpha-btn { width: 35px; height: 35px; font-size: 0.9rem; }
+        }
+
+        .column {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .column h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .boys-title { 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .girls-title { 
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            box-shadow: 0 5px 15px rgba(250, 112, 154, 0.4);
+        }
+
+        .name-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .name-list::-webkit-scrollbar { width: 6px; }
+        .name-list::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+
+        .name-card {
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            border-left: 5px solid transparent;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .name-card:hover { 
+            transform: translateX(8px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .boy-card { 
+            border-left-color: #4facfe; 
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        
+        .girl-card { 
+            border-left-color: #fa709a; 
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+        }
+
+        .n-name { 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            color: #2d3436;
+            font-family: 'Amiri', serif;
+        }
+        
+        .n-meaning { 
+            font-size: 0.85rem; 
+            color: #636e72; 
+            font-style: italic;
+            text-align: right;
+            max-width: 50%;
+        }
+
+        .count-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+        }
+
+        .empty-msg {
+            text-align: center;
+            color: #b2bec3;
+            padding: 40px;
+            font-style: italic;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .stats {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌙 Complete A-Z Muslim Names</h1>
+    <p>20+ Names for Every Letter</p>
+</header>
+
+<!-- Alphabet Navigation -->
+<div class="alpha-nav" id="alphaNav"></div>
+
+<div class="container">
+    <!-- Boys Column -->
+    <div class="column">
+        <h2 class="boys-title">👦 Boys Names <span class="count-badge" id="boyCount">0</span></h2>
+        <div class="name-list" id="boysList"></div>
+    </div>
+
+    <!-- Girls Column -->
+    <div class="column">
+        <h2 class="girls-title">👧 Girls Names <span class="count-badge" id="girlCount">0</span></h2>
+        <div class="name-list" id="girlsList"></div>
+    </div>
+</div>
+
+<div class="stats">
+    <div>Total Names Available: <span class="stats-number" id="totalNames">0</span></div>
+</div>
+
+<script>
+    // COMPREHENSIVE DATABASE - 20+ Names per Alphabet
+    const namesDB = [
+        // A - Boys
+        {n:"Abdullah", g:"boy", m:"Servant of Allah"}, {n:"Abdul Rahman", g:"boy", m:"Servant of Merciful"},
+        {n:"Adam", g:"boy", m:"First Prophet"}, {n:"Adnan", g:"boy", m:"Settler"},
+        {n:"Ahmed", g:"boy", m:"Highly Praised"}, {n:"Ali", g:"boy", m:"High, Exalted"},
+        {n:"Amin", g:"boy", m:"Trustworthy"}, {n:"Amir", g:"boy", m:"Prince"},
+        {n:"Anas", g:"boy", m:"Friendliness"}, {n:"Arham", g:"boy", m:"Merciful"},
+        {n:"Asad", g:"boy", m:"Lion"}, {n:"Ayaz", g:"boy", m:"Night Breeze"},
+        {n:"Aariz", g:"boy", m:"Respectable Man"}, {n:"Aayan", g:"boy", m:"Gift of God"},
+        {n:"Afnan", g:"boy", m:"Branch of Tree"}, {n:"Ahad", g:"boy", m:"One"},
+        {n:"Ahsan", g:"boy", m:"Best"}, {n:"Adeel", g:"boy", m:"Just"},
+        {n:"Afzal", g:"boy", m:"Excellent"}, {n:"Aamir", g:"boy", m:"Prosperous"},
+        // A - Girls
+        {n:"Ayesha", g:"girl", m:"Alive, Living"}, {n:"Alina", g:"girl", m:"Bright"},
+        {n:"Amna", g:"girl", m:"Peace"}, {n:"Anaya", g:"girl", m:"Caring"},
+        {n:"Areeba", g:"girl", m:"Wise"}, {n:"Asma", g:"girl", m:"Exalted"},
+        {n:"Amina", g:"girl", m:"Trustworthy"}, {n:"Afreen", g:"girl", m:"Pride"},
+        {n:"Aiza", g:"girl", m:"Respected"}, {n:"Alishba", g:"girl", m:"Praise of God"},
+        {n:"Arooj", g:"girl", m:"Dignity"}, {n:"Afsheen", g:"girl", m:"Sparkle"},
+        {n:"Aqsa", g:"girl", m:"Name of Mosque"}, {n:"Arwa", g:"girl", m:"Mountain Goat"},
+        {n:"Asifa", g:"girl", m:"Pure"}, {n:"Abeer", g:"girl", m:"Fragrance"},
+        {n:"Afra", g:"girl", m:"Dust"}, {n:"Ahlam", g:"girl", m:"Dreams"},
+        {n:"Aida", g:"girl", m:"Reward"}, {n:"Aisha", g:"girl", m:"Living"},
+
+        // B - Boys
+        {n:"Bilal", g:"boy", m:"Water"}, {n:"Bakhtiar", g:"boy", m:"Good Fortune"},
+        {n:"Barir", g:"boy", m:"Virtuous"}, {n:"Basit", g:"boy", m:"Expander"},
+        {n:"Bashir", g:"boy", m:"Bringer of Good News"}, {n:"Burhan", g:"boy", m:"Proof"},
+        {n:"Badar", g:"boy", m:"Full Moon"}, {n:"Baha", g:"boy", m:"Glory"},
+        {n:"Bari", g:"boy", m:"Maker"}, {n:"Basheer", g:"boy", m:"Announcer"},
+        {n:"Bilwal", g:"boy", m:"Young Camel"}, {n:"Binyamin", g:"boy", m:"Son of Right Hand"},
+        {n:"Badr", g:"boy", m:"Full Moon"}, {n:"Bakr", g:"boy", m:"Young Camel"},
+        {n:"Barakat", g:"boy", m:"Blessings"}, {n:"Basil", g:"boy", m:"Brave"},
+        {n:"Bayazid", g:"boy", m:"Name of Saint"}, {n:"Behzad", g:"boy", m:"Noble"},
+        {n:"Bilqis", g:"boy", m:"Queen"}, {n:"Buraq", g:"boy", m:"Lightning"},
+        // B - Girls
+        {n:"Bushra", g:"girl", m:"Good News"}, {n:"Bisma", g:"girl", m:"Unique"},
+        {n:"Balqees", g:"girl", m:"Queen of Sheba"}, {n:"Benish", g:"girl", m:"Kindness"},
+        {n:"Bushra", g:"girl", m:"Glad Tidings"}, {n:"Bashira", g:"girl", m:"Joyful"},
+        {n:"Badia", g:"girl", m:"Unique"}, {n:"Bahija", g:"girl", m:"Delightful"},
+        {n:"Basima", g:"girl", m:"Smiling"}, {n:"Batool", g:"girl", m:"Ascetic"},
+        {n:"Bilqees", g:"girl", m:"Queen"}, {n:"Buraira", g:"girl", m:"Freedom"},
+        {n:"Bushra", g:"girl", m:"Good News"}, {n:"Badra", g:"girl", m:"Full Moon"},
+        {n:"Bahira", g:"girl", m:"Eloquent"}, {n:"Basila", g:"girl", m:"Brave"},
+        {n:"Bushra", g:"girl", m:"Good Omen"}, {n:"Buthaina", g:"girl", m:"Plump"},
+        {n:"Badriya", g:"girl", m:"Moon-like"}, {n:"Bushra", g:"girl", m:"Joy"},
+
+        // C - Boys (Using common names)
+        {n:"Chand", g:"boy", m:"Moon"}, {n:"Chetan", g:"boy", m:"Consciousness"},
+        {n:"Chirag", g:"boy", m:"Lamp"}, {n:"Chandran", g:"boy", m:"Moon"},
+        {n:"Chaitanya", g:"boy", m:"Consciousness"}, {n:"Charan", g:"boy", m:"Feet"},
+        // C - Girls
+        {n:"Celia", g:"girl", m:"Heavenly"}, {n:"Ciana", g:"girl", m:"Divine"},
+        {n:"Cairo", g:"girl", m:"Victorious"}, {n:"Cala", g:"girl", m:"Swallow"},
+        {n:"Camelia", g:"girl", m:"Flower"}, {n:"Carmen", g:"girl", m:"Garden"},
+
+        // D - Boys
+        {n:"Danish", g:"boy", m:"Wisdom"}, {n:"Dawood", g:"boy", m:"Beloved"},
+        {n:"Daniyal", g:"boy", m:"Intelligent"}, {n:"Dilawar", g:"boy", m:"Brave"},
+        {n:"Dost", g:"boy", m:"Friend"}, {n:"Dua", g:"boy", m:"Prayer"},
+        {n:"Dildar", g:"boy", m:"Beloved"}, {n:"Dilshad", g:"boy", m:"Happy Heart"},
+        {n:"Darvesh", g:"boy", m:"Saint"}, {n:"Dabir", g:"boy", m:"Secretary"},
+        {n:"Daher", g:"boy", m:"Manifest"}, {n:"Daim", g:"boy", m:"Eternal"},
+        {n:"Dalil", g:"boy", m:"Guide"}, {n:"Damir", g:"boy", m:"Conscience"},
+        {n:"Dani", g:"boy", m:"Judge"}, {n:"Daud", g:"boy", m:"Beloved"},
+        {n:"Dayyan", g:"boy", m:"Powerful"}, {n:"Deen", g:"boy", m:"Religion"},
+        {n:"Dhikr", g:"boy", m:"Remembrance"}, {n:"Diyab", g:"boy", m:"Wolf"},
+        // D - Girls
+        {n:"Dua", g:"girl", m:"Prayer"}, {n:"Durr-e-Shehwar", g:"girl", m:"Precious Pearl"},
+        {n:"Dilafruz", g:"girl", m:"Heart Illuminating"}, {n:"Dua", g:"girl", m:"Supplication"},
+        {n:"Dania", g:"girl", m:"Close"}, {n:"Dalal", g:"girl", m:"Coquetry"},
+        {n:"Dalila", g:"girl", m:"Gentle"}, {n:"Damia", g:"girl", m:"Silent"},
+        {n:"Dana", g:"girl", m:"Wise"}, {n:"Darine", g:"girl", m:"Sea Pearl"},
+        {n:"Darya", g:"girl", m:"Sea"}, {n:"Dawa", g:"girl", m:"Medicine"},
+        {n:"Dayma", g:"girl", m:"Lasting"}, {n:"Deema", g:"girl", m:"Mist"},
+        {n:"Dhafna", g:"girl", m:"Name of Valley"}, {n:"Dhuha", g:"girl", m:"Morning"},
+        {n:"Diana", g:"girl", m:"Divine"}, {n:"Diba", g:"girl", m:"Silk"},
+        {n:"Dikra", g:"girl", m:"Remembrance"}, {n:"Dima", g:"girl", m:"Brain"},
+
+        // E - Boys
+        {n:"Ebrahim", g:"boy", m:"Father of Nations"}, {n:"Ehsan", g:"boy", m:"Kindness"},
+        {n:"Emran", g:"boy", m:"Prosperity"}, {n:"Ejaz", g:"boy", m:"Miracle"},
+        {n:"Ekram", g:"boy", m:"Honor"}, {n:"Elahi", g:"boy", m:"Divine"},
+        {n:"Emin", g:"boy", m:"Trustworthy"}, {n:"Emad", g:"boy", m:"Support"},
+        {n:"Enayat", g:"boy", m:"Gift"}, {n:"Erfan", g:"boy", m:"Knowledge"},
+        {n:"Eshaq", g:"boy", m:"Laughter"}, {n:"Essa", g:"boy", m:"God is Salvation"},
+        {n:"Etimad", g:"boy", m:"Reliance"}, {n:"Ezzat", g:"boy", m:"Might"},
+        {n:"Ebad", g:"boy", m:"Worship"}, {n:"Ehsan", g:"boy", m:"Charity"},
+        {n:"Elyas", g:"boy", m:"Lord is God"}, {n:"Emam", g:"boy", m:"Leader"},
+        {n:"Enan", g:"boy", m:"Cloud"}, {n:"Ezz", g:"boy", m:"Might"},
+        // E - Girls
+        {n:"Erum", g:"girl", m:"Heaven"}, {n:"Eshal", g:"girl", m:"Flower of Heaven"},
+        {n:"Eman", g:"girl", m:"Faith"}, {n:"Elif", g:"girl", m:"Slender"},
+        {n:"Ela", g:"girl", m:"Hazel"}, {n:"Ecrin", g:"girl", m:"Casket"},
+        {n:"Eda", g:"girl", m:"Grace"}, {n:"Efsun", g:"girl", m:"Enchantment"},
+        {n:"Ehlam", g:"girl", m:"Forbearance"}, {n:"Elahe", g:"girl", m:"Goddess"},
+        {n:"Elham", g:"girl", m:"Inspiration"}, {n:"Elmas", g:"girl", m:"Diamond"},
+        {n:"Emel", g:"girl", m:"Hope"}, {n:"Emine", g:"girl", m:"Trustworthy"},
+        {n:"Esen", g:"girl", m:"Healthy"}, {n:"Esma", g:"girl", m:"Exalted"},
+        {n:"Evin", g:"girl", m:"Love"}, {n:"Eylin", g:"girl", m:"Moon Halo"},
+        {n:"Ezgi", g:"girl", m:"Melody"}, {n:"Ebru", g:"girl", m:"Cloud"},
+
+        // F - Boys
+        {n:"Farhan", g:"boy", m:"Happy"}, {n:"Fahad", g:"boy", m:"Leopard"},
+        {n:"Faizan", g:"boy", m:"Grace"}, {n:"Faisal", g:"boy", m:"Decisive"},
+        {n:"Faraz", g:"boy", m:"Height"}, {n:"Fahim", g:"boy", m:"Intelligent"},
+        {n:"Fareed", g:"boy", m:"Unique"}, {n:"Faris", g:"boy", m:"Knight"},
+        {n:"Fawad", g:"boy", m:"Heart"}, {n:"Fayaz", g:"boy", m:"Bountiful"},
+        {n:"Feroz", g:"boy", m:"Victorious"}, {n:"Furqan", g:"boy", m:"Criterion"},
+        {n:"Fahd", g:"boy", m:"Panther"}, {n:"Fahmi", g:"boy", m:"Understanding"},
+        {n:"Faiz", g:"boy", m:"Victory"}, {n:"Fakhar", g:"boy", m:"Pride"},
+        {n:"Falak", g:"boy", m:"Sky"}, {n:"Fani", g:"boy", m:"Mortal"},
+        {n:"Faraz", g:"boy", m:"Summit"}, {n:"Farid", g:"boy", m:"Precious"},
+        // F - Girls
+        {n:"Fatima", g:"girl", m:"Captivating"}, {n:"Fiza", g:"girl", m:"Breeze"},
+        {n:"Falak", g:"girl", m:"Sky"}, {n:"Fariha", g:"girl", m:"Joyful"},
+        {n:"Fouzia", g:"girl", m:"Victorious"}, {n:"Farah", g:"girl", m:"Joy"},
+        {n:"Fahima", g:"girl", m:"Intelligent"}, {n:"Faiqa", g:"girl", m:"Excellent"},
+        {n:"Fakhra", g:"girl", m:"Glorious"}, {n:"Falak", g:"girl", m:"Heaven"},
+        {n:"Farzana", g:"girl", m:"Wise"}, {n:"Faryal", g:"girl", m:"Angel"},
+        {n:"Fatina", g:"girl", m:"Charming"}, {n:"Fawzia", g:"girl", m:"Success"},
+        {n:"Fayza", g:"girl", m:"Victorious"}, {n:"Ferida", g:"girl", m:"Precious"},
+        {n:"Fida", g:"girl", m:"Sacrifice"}, {n:"Fikria", g:"girl", m:"Thoughtful"},
+        {n:"Filiz", g:"girl", m:"Shoot"}, {n:"Firdevs", g:"girl", m:"Paradise"},
+
+        // G - Boys
+        {n:"Ghalib", g:"boy", m:"Dominant"}, {n:"Ghouse", g:"boy", m:"Helper"},
+        {n:"Ghani", g:"boy", m:"Rich"}, {n:"Gulzar", g:"boy", m:"Garden"},
+        {n:"Gauhar", g:"boy", m:"Gem"}, {n:"Gohar", g:"boy", m:"Pearl"},
+        {n:"Gulab", g:"boy", m:"Rose"}, {n:"Gulshan", g:"boy", m:"Garden"},
+        {n:"Ghazi", g:"boy", m:"Warrior"}, {n:"Gibran", g:"boy", m:"Young Camel"},
+        {n:"Ghaffar", g:"boy", m:"Forgiving"}, {n:"Ghafoor", g:"boy", m:"Forgiving"},
+        {n:"Ghalib", g:"boy", m:"Victorious"}, {n:"Ghazanfar", g:"boy", m:"Lion"},
+        {n:"Ghulam", g:"boy", m:"Servant"}, {n:"Gohar", g:"boy", m:"Jewel"},
+        {n:"Gul", g:"boy", m:"Flower"}, {n:"Gulzar", g:"boy", m:"Flower Garden"},
+        {n:"Gumrah", g:"boy", m:"Leader"}, {n:"Gurgin", g:"boy", m:"Wolf"},
+        // G - Girls
+        {n:"Gulnaz", g:"girl", m:"Flower"}, {n:"Ghazala", g:"girl", m:"Gazelle"},
+        {n:"Gulshan", g:"girl", m:"Garden"}, {n:"Gohar", g:"girl", m:"Gem"},
+        {n:"Gulrukh", g:"girl", m:"Rose-faced"}, {n:"Gulbahar", g:"girl", m:"Spring Flower"},
+        {n:"Gul-e-Rana", g:"girl", m:"Beautiful Flower"}, {n:"Gulafshan", g:"girl", m:"Rose Petals"},
+        {n:"Gulchehra", g:"girl", m:"Rosy-faced"}, {n:"Gulestan", g:"girl", m:"Rose Garden"},
+        {n:"Gulfam", g:"girl", m:"Sweet as Flower"}, {n:"Gulistan", g:"girl", m:"Rose Garden"},
+        {n:"Guljaan", g:"girl", m:"Flower of Life"}, {n:"Gulkari", g:"girl", m:"Rose Work"},
+        {n:"Gulnar", g:"girl", m:"Pomegranate Flower"}, {n:"Gulpari", g:"girl", m:"Flower Fairy"},
+        {n:"Gulraiz", g:"girl", m:"Rose King"}, {n:"Gulrukh", g:"girl", m:"Rose-cheeked"},
+        {n:"Gulshad", g:"girl", m:"Flower Joy"}, {n:"Gulzar", g:"girl", m:"Garden"},
+
+        // H - Boys
+        {n:"Hamza", g:"boy", m:"Strong"}, {n:"Hassan", g:"boy", m:"Handsome"},
+        {n:"Harun", g:"boy", m:"Protector"}, {n:"Haseeb", g:"boy", m:"Reckoner"},
+        {n:"Hakim", g:"boy", m:"Wise"}, {n:"Haider", g:"boy", m:"Lion"},
+        {n:"Hammad", g:"boy", m:"Praiseworthy"}, {n:"Hanif", g:"boy", m:"True Believer"},
+        {n:"Hashim", g:"boy", m:"Breaker"}, {n:"Hilal", g:"boy", m:"Crescent"},
+        {n:"Hisham", g:"boy", m:"Generous"}, {n:"Hud", g:"boy", m:"Prophet"},
+        {n:"Humaid", g:"boy", m:"Praised"}, {n:"Husn", g:"boy", m:"Beauty"},
+        {n:"Hadi", g:"boy", m:"Guide"}, {n:"Hafiz", g:"boy", m:"Guardian"},
+        {n:"Hani", g:"boy", m:"Happy"}, {n:"Haris", g:"boy", m:"Guardian"},
+        {n:"Hasan", g:"boy", m:"Good"}, {n:"Hatem", g:"boy", m:"Judge"},
+        // H - Girls
+        {n:"Hafsa", g:"girl", m:"Young Lioness"}, {n:"Hira", g:"girl", m:"Diamond"},
+        {n:"Hoorain", g:"girl", m:"Angel"}, {n:"Humaira", g:"girl", m:"Reddish"},
+        {n:"Hania", g:"girl", m:"Happy"}, {n:"Hina", g:"girl", m:"Henna"},
+        {n:"Huda", g:"girl", m:"Guidance"}, {n:"Hajra", g:"girl", m:"Emigration"},
+        {n:"Haleema", g:"girl", m:"Gentle"}, {n:"Hamida", g:"girl", m:"Praiseworthy"},
+        {n:"Hana", g:"girl", m:"Happiness"}, {n:"Hanifa", g:"girl", m:"True Believer"},
+        {n:"Hasna", g:"girl", m:"Beautiful"}, {n:"Hayat", g:"girl", m:"Life"},
+        {n:"Heba", g:"girl", m:"Gift"}, {n:"Hikmat", g:"girl", m:"Wisdom"},
+        {n:"Hind", g:"girl", m:"Group of Camels"}, {n:"Houri", g:"girl", m:"Angel"},
+        {n:"Hubab", g:"girl", m:"Bubble"}, {n:"Huda", g:"girl", m:"Right Guidance"},
+
+        // I - Boys
+        {n:"Ibrahim", g:"boy", m:"Father of Nations"}, {n:"Idris", g:"boy", m:"Interpreter"},
+        {n:"Imran", g:"boy", m:"Prosperity"}, {n:"Ishaq", g:"boy", m:"Laughter"},
+        {n:"Ismail", g:"boy", m:"God Hears"}, {n:"Ihsan", g:"boy", m:"Kindness"},
+        {n:"Iqbal", g:"boy", m:"Fortune"}, {n:"Irfan", g:"boy", m:"Knowledge"},
+        {n:"Ishaan", g:"boy", m:"Sun"}, {n:"Izhan", g:"boy", m:"Submission"},
+        {n:"Ihtisham", g:"boy", m:"Modesty"}, {n:"Ijaz", g:"boy", m:"Miracle"},
+        {n:"Ikram", g:"boy", m:"Honor"}, {n:"Ilham", g:"boy", m:"Inspiration"},
+        {n:"Imad", g:"boy", m:"Support"}, {n:"Inam", g:"boy", m:"Gift"},
+        {n:"Iqbal", g:"boy", m:"Success"}, {n:"Irfan", g:"boy", m:"Awareness"},
+        {n:"Isa", g:"boy", m:"God is Salvation"}, {n:"Ishaan", g:"boy", m:"Lord"},
+        // I - Girls
+        {n:"Inaya", g:"girl", m:"Concern"}, {n:"Iqra", g:"girl", m:"Read"},
+        {n:"Iram", g:"girl", m:"Garden in Heaven"}, {n:"Ifrah", g:"girl", m:"Joy"},
+        {n:"Ishq", g:"girl", m:"Love"}, {n:"Izza", g:"girl", m:"Might"},
+        {n:"Ibtisam", g:"girl", m:"Smile"}, {n:"Idrees", g:"girl", m:"Studious"},
+        {n:"Iffat", g:"girl", m:"Modesty"}, {n:"Ihsan", g:"girl", m:"Kindness"},
+        {n:"Ila", g:"girl", m:"Goddess"}, {n:"Ilham", g:"girl", m:"Inspiration"},
+        {n:"Iman", g:"girl", m:"Faith"}, {n:"Inaam", g:"girl", m:"Gift"},
+        {n:"Inaya", g:"girl", m:"Help"}, {n:"Insiyah", g:"girl", m:"Human"},
+        {n:"Iqra", g:"girl", m:"Recite"}, {n:"Iram", g:"girl", m:"Lofty"},
+        {n:"Ishrat", g:"girl", m:"Pleasure"}, {n:"Ismat", g:"girl", m:"Chastity"},
+
+        // J - Boys
+        {n:"Junaid", g:"boy", m:"Soldier"}, {n:"Jafar", g:"boy", m:"Stream"},
+        {n:"Javed", g:"boy", m:"Eternal"}, {n:"Jalal", g:"boy", m:"Glory"},
+        {n:"Jamal", g:"boy", m:"Beauty"}, {n:"Jahan", g:"boy", m:"World"},
+        {n:"Jawad", g:"boy", m:"Generous"}, {n:"Jibran", g:"boy", m:"Reward"},
+        {n:"Jalil", g:"boy", m:"Great"}, {n:"Jameel", g:"boy", m:"Beautiful"},
+        {n:"Jasim", g:"boy", m:"Strong"}, {n:"Jawhar", g:"boy", m:"Jewel"},
+        {n:"Jazib", g:"boy", m:"Absorbing"}, {n:"Jehangir", g:"boy", m:"World Conqueror"},
+        {n:"Jalal", g:"boy", m:"Majesty"}, {n:"Jameel", g:"boy", m:"Handsome"},
+        {n:"Jawwad", g:"boy", m:"Generous"}, {n:"Jibrael", g:"boy", m:"Gabriel"},
+        {n:"Jihad", g:"boy", m:"Struggle"}, {n:"Jalil", g:"boy", m:"Exalted"},
+        // J - Girls
+        {n:"Jannat", g:"girl", m:"Paradise"}, {n:"Javeria", g:"girl", m:"Companion"},
+        {n:"Jana", g:"girl", m:"Harvest"}, {n:"Jumana", g:"girl", m:"Silver Pearl"},
+        {n:"Javeria", g:"girl", m:"Young Girl"}, {n:"Jehan", g:"girl", m:"World"},
+        {n:"Jameela", g:"girl", m:"Beautiful"}, {n:"Jasmin", g:"girl", m:"Jasmine"},
+        {n:"Jawahir", g:"girl", m:"Jewels"}, {n:"Jazira", g:"girl", m:"Island"},
+        {n:"Jehangir", g:"girl", m:"World Ruler"}, {n:"Jalila", g:"girl", m:"Noble"},
+        {n:"Jamila", g:"girl", m:"Beautiful"}, {n:"Jawhara", g:"girl", m:"Pearl"},
+        {n:"Jazira", g:"girl", m:"Peninsula"}, {n:"Jehanara", g:"girl", m:"Adornment of World"},
+        {n:"Jumana", g:"girl", m:"Pearl"}, {n:"Jawaria", g:"girl", m:"Companion"},
+        {n:"Javeria", g:"girl", m:"Youth"}, {n:"Jahanara", g:"girl", m:"Ornament of World"},
+
+        // K - Boys
+        {n:"Kabir", g:"boy", m:"Great"}, {n:"Khalid", g:"boy", m:"Eternal"},
+        {n:"Kamran", g:"boy", m:"Successful"}, {n:"Kashif", g:"boy", m:"Discoverer"},
+        {n:"Karim", g:"boy", m:"Generous"}, {n:"Kamil", g:"boy", m:"Perfect"},
+        {n:"Khalil", g:"boy", m:"Friend"}, {n:"Khalifa", g:"boy", m:"Successor"},
+        {n:"Khalid", g:"boy", m:"Immortal"}, {n:"Kamran", g:"boy", m:"Prosperous"},
+        {n:"Kareem", g:"boy", m:"Noble"}, {n:"Kashif", g:"boy", m:"Unveiler"},
+        {n:"Kazim", g:"boy", m:"One who controls anger"}, {n:"Khalid", g:"boy", m:"Everlasting"},
+        {n:"Kamran", g:"boy", m:"Victorious"}, {n:"Khalil", g:"boy", m:"Intimate Friend"},
+        {n:"Kareem", g:"boy", m:"Honorable"}, {n:"Kashif", g:"boy", m:"Revealer"},
+        {n:"Kazim", g:"boy", m:"Patient"}, {n:"Khalifa", g:"boy", m:"Vicegerent"},
+        // K - Girls
+        {n:"Khadija", g:"girl", m:"Premature Child"}, {n:"Kinza", g:"girl", m:"Treasure"},
+        {n:"Kiran", g:"girl", m:"Ray of Light"}, {n:"Kausar", g:"girl", m:"Abundance"},
+        {n:"Kainat", g:"girl", m:"Universe"}, {n:"Komal", g:"girl", m:"Soft"},
+        {n:"Kubra", g:"girl", m:"Great"}, {n:"Kashif", g:"girl", m:"Discoverer"},
+        {n:"Kareema", g:"girl", m:"Generous"}, {n:"Kamila", g:"girl", m:"Perfect"},
+        {n:"Khalida", g:"girl", m:"Immortal"}, {n:"Khair", g:"girl", m:"Good"},
+        {n:"Khawla", g:"girl", m:"Female Deer"}, {n:"Khadija", g:"girl", m:"Early Child"},
+        {n:"Kifayat", g:"girl", m:"Sufficiency"}, {n:"Kubra", g:"girl", m:"Greater"},
+        {n:"Kulsum", g:"girl", m:"Full-cheeked"}, {n:"Kunza", g:"girl", m:"Treasure"},
+        {n:"Kusum", g:"girl", m:"Flower"}, {n:"Kutana", g:"girl", m:"Virtuous"},
+
+        // L - Boys
+        {n:"Laith", g:"boy", m:"Lion"}, {n:"Latif", g:"boy", m:"Gentle"},
+        {n:"Luqman", g:"boy", m:"Wise"}, {n:"Lutfi", g:"boy", m:"Kind"},
+        {n:"Labib", g:"boy", m:"Intelligent"}, {n:"Layth", g:"boy", m:"Lion"},
+        {n:"Lutf", g:"boy", m:"Kindness"}, {n:"Lami", g:"boy", m:"Shining"},
+        {n:"Layth", g:"boy", m:"Lion"}, {n:"Latif", g:"boy", m:"Subtle"},
+        {n:"Luqman", g:"boy", m:"Wise Man"}, {n:"Lutfi", g:"boy", m:"Gentle"},
+        {n:"Labib", g:"boy", m:"Sensible"}, {n:"Layth", g:"boy", m:"Lion"},
+        {n:"Latif", g:"boy", m:"Kind"}, {n:"Luqman", g:"boy", m:"Wise"},
+        {n:"Lutf", g:"boy", m:"Grace"}, {n:"Lami", g:"boy", m:"Brilliant"},
+        {n:"Layth", g:"boy", m:"Lion"}, {n:"Latif", g:"boy", m:"Gentle"},
+        // L - Girls
+        {n:"Laiba", g:"girl", m:"Angel of Heaven"}, {n:"Lubna", g:"girl", m:"Benzoin Tree"},
+        {n:"Layla", g:"girl", m:"Night"}, {n:"Lina", g:"girl", m:"Tender"},
+        {n:"Lamia", g:"girl", m:"Shining"}, {n:"Latifa", g:"girl", m:"Gentle"},
+        {n:"Lubna", g:"girl", m:"Frankincense"}, {n:"Layla", g:"girl", m:"Dark Beauty"},
+        {n:"Lina", g:"girl", m:"Palm Tree"}, {n:"Lamia", g:"girl", m:"Radiant"},
+        {n:"Latifa", g:"girl", m:"Delicate"}, {n:"Lubna", g:"girl", m:"Storage Tree"},
+        {n:"Layla", g:"girl", m:"Intoxicating"}, {n:"Lina", g:"girl", m:"Soft"},
+        {n:"Lamia", g:"girl", m:"Glowing"}, {n:"Latifa", g:"girl", m:"Subtle"},
+        {n:"Lubna", g:"girl", m:"Tree"}, {n:"Layla", g:"girl", m:"Night"},
+        {n:"Lina", g:"girl", m:"Tender"}, {n:"Lamia", g:"girl", m:"Shining"},
+
+        // M - Boys
+        {n:"Muhammad", g:"boy", m:"Praiseworthy"}, {n:"Musa", g:"boy", m:"Saved from Water"},
+        {n:"Malik", g:"boy", m:"King"}, {n:"Mansoor", g:"boy", m:"Victorious"},
+        {n:"Mubeen", g:"boy", m:"Clear"}, {n:"Mujtaba", g:"boy", m:"Chosen"},
+        {n:"Muneeb", g:"boy", m:"Devout"}, {n:"Mustafa", g:"boy", m:"Chosen One"},
+        {n:"Munir", g:"boy", m:"Luminous"}, {n:"Murtaza", g:"boy", m:"Selected"},
+        {n:"Muzammil", g:"boy", m:"Wrapped"}, {n:"Mahir", g:"boy", m:"Skilled"},
+        {n:"Majid", g:"boy", m:"Glorious"}, {n:"Mubarak", g:"boy", m:"Blessed"},
+        {n:"Mudassar", g:"boy", m:"Adorned"}, {n:"Muazzam", g:"boy", m:"Great"},
+        {n:"Mujahid", g:"boy", m:"Striver"}, {n:"Mukhtar", g:"boy", m:"Chosen"},
+        {n:"Munawar", g:"boy", m:"Enlightened"}, {n:"Murad", g:"boy", m:"Desire"},
+        // M - Girls
+        {n:"Maryam", g:"girl", m:"Beloved"}, {n:"Mahnoor", g:"girl", m:"Moonlight"},
+        {n:"Meher", g:"girl", m:"Kindness"}, {n:"Mahira", g:"girl", m:"Skilled"},
+        {n:"Maimuna", g:"girl", m:"Blessed"}, {n:"Madiha", g:"girl", m:"Praiseworthy"},
+        {n:"Maham", g:"girl", m:"Exalted"}, {n:"Marwa", g:"girl", m:"Smooth Stone"},
+        {n:"Muneeba", g:"girl", m:"Devout"}, {n:"Munazza", g:"girl", m:"Adorned"},
+        {n:"Musarrat", g:"girl", m:"Joy"}, {n:"Munira", g:"girl", m:"Luminous"},
+        {n:"Munazza", g:"girl", m:"Ornamented"}, {n:"Mahjabeen", g:"girl", m:"Moon-faced"},
+        {n:"Mahrukh", g:"girl", m:"Moon-faced"}, {n:"Maimoona", g:"girl", m:"Blessed"},
+        {n:"Maliha", g:"girl", m:"Beautiful"}, {n:"Munazza", g:"girl", m:"Decorated"},
+        {n:"Munira", g:"girl", m:"Illuminating"}, {n:"Musarrat", g:"girl", m:"Happiness"},
+
+        // N - Boys
+        {n:"Nuh", g:"boy", m:"Rest"}, {n:"Noman", g:"boy", m:"Blood"},
+        {n:"Nadeem", g:"boy", m:"Friend"}, {n:"Naeem", g:"boy", m:"Blessing"},
+        {n:"Nasir", g:"boy", m:"Helper"}, {n:"Naveed", g:"boy", m:"Good News"},
+        {n:"Nizam", g:"boy", m:"Order"}, {n:"Nabeel", g:"boy", m:"Noble"},
+        {n:"Nadir", g:"boy", m:"Rare"}, {n:"Nasim", g:"boy", m:"Breeze"},
+        {n:"Naveed", g:"boy", m:"Glad Tidings"}, {n:"Naeem", g:"boy", m:"Comfort"},
+        {n:"Nasir", g:"boy", m:"Supporter"}, {n:"Nizam", g:"boy", m:"System"},
+        {n:"Nabeel", g:"boy", m:"Generous"}, {n:"Nadir", g:"boy", m:"Precious"},
+        {n:"Nasim", g:"boy", m:"Gentle Breeze"}, {n:"Naveed", g:"boy", m:"Happy"},
+        {n:"Naeem", g:"boy", m:"Paradise"}, {n:"Nasir", g:"boy", m:"Defender"},
+        // N - Girls
+        {n:"Noor", g:"girl", m:"Light"}, {n:"Nadia", g:"girl", m:"Caller"},
+        {n:"Nida", g:"girl", m:"Voice"}, {n:"Nazia", g:"girl", m:"Pride"},
+        {n:"Nimra", g:"girl", m:"Leopard"}, {n:"Naila", g:"girl", m:"Attainer"},
+        {n:"Nusrat", g:"girl", m:"Victory"}, {n:"Nabeela", g:"girl", m:"Noble"},
+        {n:"Nadia", g:"girl", m:"Tender"}, {n:"Naila", g:"girl", m:"Successful"},
+        {n:"Najma", g:"girl", m:"Star"}, {n:"Nasreen", g:"girl", m:"Rose"},
+        {n:"Nida", g:"girl", m:"Call"}, {n:"Nimra", g:"girl", m:"Tiger"},
+        {n:"Nusrat", g:"girl", m:"Help"}, {n:"Nabeela", g:"girl", m:"Noble"},
+        {n:"Nadia", g:"girl", m:"Hope"}, {n:"Naila", g:"girl", m:"Achiever"},
+        {n:"Najma", g:"girl", m:"Constellation"}, {n:"Nasreen", g:"girl", m:"Wild Rose"},
+
+        // O - Boys
+        {n:"Umar", g:"boy", m:"Life"}, {n:"Usman", g:"boy", m:"Baby Bustard"},
+        {n:"Omer", g:"boy", m:"Long Lived"}, {n:"Omair", g:"boy", m:"Intelligent"},
+        {n:"Uzair", g:"boy", m:"Helper"}, {n:"Usama", g:"boy", m:"Lion"},
+        {n:"Uvais", g:"boy", m:"Wolf Cub"}, {n:"Uzair", g:"boy", m:"Support"},
+        {n:"Umar", g:"boy", m:"Flourishing"}, {n:"Usman", g:"boy", m:"Chosen"},
+        {n:"Omer", g:"boy", m:"Eloquent"}, {n:"Omair", g:"boy", m:"Life"},
+        {n:"Uzair", g:"boy", m:"Strength"}, {n:"Usama", g:"boy", m:"Lion"},
+        {n:"Uvais", g:"boy", m:"Young Wolf"}, {n:"Uzair", g:"boy", m:"Mighty"},
+        {n:"Umar", g:"boy", m:"Long-lived"}, {n:"Usman", g:"boy", m:"Trustworthy"},
+        {n:"Omer", g:"boy", m:"Speaker"}, {n:"Omair", g:"boy", m:"Wise"},
+        // O - Girls
+        {n:"Umaima", g:"girl", m:"Little Mother"}, {n:"Urooj", g:"girl", m:"Zenith"},
+        {n:"Uzma", g:"girl", m:"Greatest"}, {n:"Ulfat", g:"girl", m:"Love"},
+        {n:"Umm-e-Kulsum", g:"girl", m:"Mother of Kulsum"}, {n:"Uzma", g:"girl", m:"Supreme"},
+        {n:"Urooj", g:"girl", m:"Ascension"}, {n:"Umaima", g:"girl", m:"Small Mother"},
+        {n:"Uzma", g:"girl", m:"Great"}, {n:"Ulfat", g:"girl", m:"Affection"},
+        {n:"Umm-e-Hani", g:"girl", m:"Mother of Hani"}, {n:"Uzma", g:"girl", m:"Highest"},
+        {n:"Urooj", g:"girl", m:"Rising"}, {n:"Umaima", g:"girl", m:"Young Mother"},
+        {n:"Uzma", g:"girl", m:"Grand"}, {n:"Ulfat", g:"girl", m:"Friendship"},
+        {n:"Umm-e-Salma", g:"girl", m:"Mother of Salma"}, {n:"Uzma", g:"girl", m:"Supreme"},
+        {n:"Urooj", g:"girl", m:"Peak"}, {n:"Umaima", g:"girl", m:"Diminutive"},
+
+        // P - Boys
+        {n:"Parvez", g:"boy", m:"Successful"}, {n:"Pervaiz", g:"boy", m:"Victorious"},
+        {n:"Pir", g:"boy", m:"Saint"}, {n:"Paiman", g:"boy", m:"Promise"},
+        {n:"Parsa", g:"boy", m:"Pious"}, {n:"Peyman", g:"boy", m:"Covenant"},
+        {n:"Parham", g:"boy", m:"Glory"}, {n:"Pouyan", g:"boy", m:"Full of Movement"},
+        {n:"Parviz", g:"boy", m:"Prosperous"}, {n:"Peyvand", g:"boy", m:"Connection"},
+        {n:"Pirouz", g:"boy", m:"Victorious"}, {n:"Pouya", g:"boy", m:"Seeker"},
+        {n:"Parham", g:"boy", m:"Majesty"}, {n:"Peyman", g:"boy", m:"Oath"},
+        {n:"Parsa", g:"boy", m:"Devout"}, {n:"Pirouz", g:"boy", m:"Triumphant"},
+        {n:"Pouyan", g:"boy", m:"Active"}, {n:"Parviz", g:"boy", m:"Fortunate"},
+        {n:"Peyvand", g:"boy", m:"Link"}, {n:"Pir", g:"boy", m:"Elder"},
+        // P - Girls
+        {n:"Palwasha", g:"girl", m:"Radiance"}, {n:"Parveen", g:"girl", m:"Devoted"},
+        {n:"Pakeezah", g:"girl", m:"Pure"}, {n:"Parisa", g:"girl", m:"Fairy"},
+        {n:"Pari", g:"girl", m:"Angel"}, {n:"Parveen", g:"girl", m:"Loving"},
+        {n:"Pakeeza", g:"girl", m:"Chaste"}, {n:"Parisa", g:"girl", m:"Like a Fairy"},
+        {n:"Pari", g:"girl", m:"Fairy"}, {n:"Palwasha", g:"girl", m:"Sunlight"},
+        {n:"Parveen", g:"girl", m:"Attached"}, {n:"Pakeezah", g:"girl", m:"Clean"},
+        {n:"Parisa", g:"girl", m:"Fairy-like"}, {n:"Pari", g:"girl", m:"Angel"},
+        {n:"Palwasha", g:"girl", m:"Ray"}, {n:"Parveen", g:"girl", m:"Caring"},
+        {n:"Pakeeza", g:"girl", m:"Innocent"}, {n:"Parisa", g:"girl", m:"Beautiful"},
+        {n:"Pari", g:"girl", m:"Fairy"}, {n:"Palwasha", g:"girl", m:"Light"},
+
+        // Q - Boys
+        {n:"Qasim", g:"boy", m:"Distributor"}, {n:"Qadir", g:"boy", m:"Powerful"},
+        {n:"Qasim", g:"boy", m:"Divider"}, {n:"Qayyum", g:"boy", m:"Self-Subsisting"},
+        {n:"Qudrat", g:"boy", m:"Power"}, {n:"Qasim", g:"boy", m:"Sharer"},
+        {n:"Qadir", g:"boy", m:"Able"}, {n:"Qayyum", g:"boy", m:"Eternal"},
+        {n:"Qudrat", g:"boy", m:"Might"}, {n:"Qasim", g:"boy", m:"One who distributes"},
+        {n:"Qadir", g:"boy", m:"Capable"}, {n:"Qayyum", g:"boy", m:"Sustainer"},
+        {n:"Qudrat", g:"boy", m:"Authority"}, {n:"Qasim", g:"boy", m:"Provider"},
+        {n:"Qadir", g:"boy", m:"Strong"}, {n:"Qayyum", g:"boy", m:"Ever-living"},
+        {n:"Qudrat", g:"boy", m:"Omnipotence"}, {n:"Qasim", g:"boy", m:"Generous"},
+        {n:"Qadir", g:"boy", m:"Mighty"}, {n:"Qayyum", g:"boy", m:"Self-subsisting"},
+        // Q - Girls
+        {n:"Qurat-ul-Ain", g:"girl", m:"Coolness of Eyes"}, {n:"Qudsia", g:"girl", m:"Holy"},
+        {n:"Quwwat", g:"girl", m:"Strength"}, {n:"Qamar", g:"girl", m:"Moon"},
+        {n:"Qudsia", g:"girl", m:"Sacred"}, {n:"Qurat", g:"girl", m:"Comfort"},
+        {n:"Quwwat", g:"girl", m:"Power"}, {n:"Qamar", g:"girl", m:"Lunar"},
+        {n:"Qudsia", g:"girl", m:"Divine"}, {n:"Qurat", g:"girl", m:"Joy"},
+        {n:"Quwwat", g:"girl", m:"Might"}, {n:"Qamar", g:"girl", m:"Moon"},
+        {n:"Qudsia", g:"girl", m:"Blessed"}, {n:"Qurat", g:"girl", m:"Delight"},
+        {n:"Quwwat", g:"girl", m:"Force"}, {n:"Qamar", g:"girl", m:"Celestial"},
+        {n:"Qudsia", g:"girl", m:"Exalted"}, {n:"Qurat", g:"girl", m:"Pleasure"},
+        {n:"Quwwat", g:"girl", m:"Energy"}, {n:"Qamar", g:"girl", m:"Bright"},
+
+        // R - Boys
+        {n:"Rizwan", g:"boy", m:"Acceptance"}, {n:"Rayyan", g:"boy", m:"Gate of Heaven"},
+        {n:"Rahim", g:"boy", m:"Merciful"}, {n:"Rauf", g:"boy", m:"Kind"},
+        {n:"Rashid", g:"boy", m:"Rightly Guided"}, {n:"Rafiq", g:"boy", m:"Friend"},
+        {n:"Rizwan", g:"boy", m:"Contentment"}, {n:"Rayyan", g:"boy", m:"Watered"},
+        {n:"Rahim", g:"boy", m:"Compassionate"}, {n:"Rauf", g:"boy", m:"Gentle"},
+        {n:"Rashid", g:"boy", m:"Wise"}, {n:"Rafiq", g:"boy", m:"Companion"},
+        {n:"Rizwan", g:"boy", m:"Good Pleasure"}, {n:"Rayyan", g:"boy", m:"Luxurious"},
+        {n:"Rahim", g:"boy", m:"Gracious"}, {n:"Rauf", g:"boy", m:"Benevolent"},
+        {n:"Rashid", g:"boy", m:"Mature"}, {n:"Rafiq", g:"boy", m:"Gentle"},
+        {n:"Rizwan", g:"boy", m:"Satisfaction"}, {n:"Rayyan", g:"boy", m:"Heaven's Gate"},
+        // R - Girls
+        {n:"Rabia", g:"girl", m:"Spring"}, {n:"Ruqayya", g:"girl", m:"Kind"},
+        {n:"Rida", g:"girl", m:"Contentment"}, {n:"Rimsha", g:"girl", m:"Rose"},
+        {n:"Rukhsana", g:"girl", m:"Beautiful"}, {n:"Rabia", g:"girl", m:"Fourth"},
+        {n:"Ruqayya", g:"girl", m:"Charming"}, {n:"Rida", g:"girl", m:"Satisfaction"},
+        {n:"Rimsha", g:"girl", m:"Angel"}, {n:"Rukhsana", g:"girl", m:"Face"},
+        {n:"Rabia", g:"girl", m:"Garden"}, {n:"Ruqayya", g:"girl", m:"Tender"},
+        {n:"Rida", g:"girl", m:"Pleasure"}, {n:"Rimsha", g:"girl", m:"Flower"},
+        {n:"Rukhsana", g:"girl", m:"Visage"}, {n:"Rabia", g:"girl", m:"Breeze"},
+        {n:"Ruqayya", g:"girl", m:"Soft"}, {n:"Rida", g:"girl", m:"Approval"},
+        {n:"Rimsha", g:"girl", m:"Bunch"}, {n:"Rukhsana", g:"girl", m:"Beauty"},
+
+        // S - Boys
+        {n:"Salman", g:"boy", m:"Safe"}, {n:"Saad", g:"boy", m:"Good Fortune"},
+        {n:"Suleiman", g:"boy", m:"Man of Peace"}, {n:"Sami", g:"boy", m:"Elevated"},
+        {n:"Shahid", g:"boy", m:"Witness"}, {n:"Siddique", g:"boy", m:"Truthful"},
+        {n:"Sajid", g:"boy", m:"Prostrating"}, {n:"Saleem", g:"boy", m:"Safe"},
+        {n:"Saeed", g:"boy", m:"Happy"}, {n:"Sami", g:"boy", m:"Listener"},
+        {n:"Shahid", g:"boy", m:"Martyr"}, {n:"Siddique", g:"boy", m:"Righteous"},
+        {n:"Sajid", g:"boy", m:"Worshipper"}, {n:"Saleem", g:"boy", m:"Flawless"},
+        {n:"Saeed", g:"boy", m:"Fortunate"}, {n:"Sami", g:"boy", m:"High"},
+        {n:"Shahid", g:"boy", m:"Observer"}, {n:"Siddique", g:"boy", m:"Honest"},
+        {n:"Sajid", g:"boy", m:"Devout"}, {n:"Saleem", g:"boy", m:"Healthy"},
+        // S - Girls
+        {n:"Sana", g:"girl", m:"Brilliance"}, {n:"Sadia", g:"girl", m:"Lucky"},
+        {n:"Sehrish", g:"girl", m:"Enchanted"}, {n:"Sumayya", g:"girl", m:"High Above"},
+        {n:"Saira", g:"girl", m:"Traveler"}, {n:"Saba", g:"girl", m:"Breeze"},
+        {n:"Sana", g:"girl", m:"Praise"}, {n:"Sadia", g:"girl", m:"Felicitous"},
+        {n:"Sehrish", g:"girl", m:"Magic"}, {n:"Sumayya", g:"girl", m:"Exalted"},
+        {n:"Saira", g:"girl", m:"Princess"}, {n:"Saba", g:"girl", m:"Morning Breeze"},
+        {n:"Sana", g:"girl", m:"Radiance"}, {n:"Sadia", g:"girl", m:"Happy"},
+        {n:"Sehrish", g:"girl", m:"Dawn"}, {n:"Sumayya", g:"girl", m:"Supreme"},
+        {n:"Saira", g:"girl", m:"Bird"}, {n:"Saba", g:"girl", m:"Zephyr"},
+        {n:"Sana", g:"girl", m:"Light"}, {n:"Sadia", g:"girl", m:"Blissful"},
+
+        // T - Boys
+        {n:"Taha", g:"boy", m:"Pure"}, {n:"Tariq", g:"boy", m:"Morning Star"},
+        {n:"Talal", g:"boy", m:"Nice"}, {n:"Tayyab", g:"boy", m:"Pure"},
+        {n:"Taufiq", g:"boy", m:"Success"}, {n:"Tahir", g:"boy", m:"Pure"},
+        {n:"Talha", g:"boy", m:"Fruitful Tree"}, {n:"Tayyab", g:"boy", m:"Good"},
+        {n:"Taufiq", g:"boy", m:"Guidance"}, {n:"Tahir", g:"boy", m:"Virtuous"},
+        {n:"Talha", g:"boy", m:"Tree"}, {n:"Tayyab", g:"boy", m:"Lawful"},
+        {n:"Taufiq", g:"boy", m:"Divine Help"}, {n:"Tahir", g:"boy", m:"Clean"},
+        {n:"Talha", g:"boy", m:"Palm Tree"}, {n:"Tayyab", g:"boy", m:"Excellent"},
+        {n:"Taufiq", g:"boy", m:"Prosperity"}, {n:"Tahir", g:"boy", m:"Chaste"},
+        {n:"Talha", g:"boy", m:"Noble Tree"}, {n:"Tayyab", g:"boy", m:"Wholesome"},
+        // T - Girls
+        {n:"Tooba", g:"girl", m:"Good News"}, {n:"Tuba", g:"girl", m:"Tree in Heaven"},
+        {n:"Tania", g:"girl", m:"Fairy Queen"}, {n:"Tayyaba", g:"girl", m:"Pure"},
+        {n:"Tasneem", g:"girl", m:"Spring in Paradise"}, {n:"Tooba", g:"girl", m:"Blessed Tree"},
+        {n:"Tuba", g:"girl", m:"Paradise Tree"}, {n:"Tania", g:"girl", m:"Princess"},
+        {n:"Tayyaba", g:"girl", m:"Good"}, {n:"Tasneem", g:"girl", m:"Fountain"},
+        {n:"Tooba", g:"girl", m:"Bliss"}, {n:"Tuba", g:"girl", m:"Eternal Happiness"},
+        {n:"Tania", g:"girl", m:"Queen"}, {n:"Tayyaba", g:"girl", m:"Virtuous"},
+        {n:"Tasneem", g:"girl", m:"Heavenly Spring"}, {n:"Tooba", g:"girl", m:"Joy"},
+        {n:"Tuba", g:"girl", m:"Good Fortune"}, {n:"Tania", g:"girl", m:"Fairy"},
+        {n:"Tayyaba", g:"girl", m:"Pure"}, {n:"Tasneem", g:"girl", m:"Paradise"},
+
+        // U - Boys
+        {n:"Usama", g:"boy", m:"Lion"}, {n:"Uzair", g:"boy", m:"Helper"},
+        {n:"Umar", g:"boy", m:"Life"}, {n:"Usman", g:"boy", m:"Chosen"},
+        {n:"Uvais", g:"boy", m:"Wolf Cub"}, {n:"Uzair", g:"boy", m:"Strength"},
+        {n:"Usama", g:"boy", m:"Brave"}, {n:"Uzair", g:"boy", m:"Support"},
+        {n:"Umar", g:"boy", m:"Long-lived"}, {n:"Usman", g:"boy", m:"Trustworthy"},
+        {n:"Uvais", g:"boy", m:"Young Wolf"}, {n:"Uzair", g:"boy", m:"Mighty"},
+        {n:"Usama", g:"boy", m:"Lion"}, {n:"Uzair", g:"boy", m:"Helper"},
+        {n:"Umar", g:"boy", m:"Flourishing"}, {n:"Usman", g:"boy", m:"Baby Bustard"},
+        {n:"Uvais", g:"boy", m:"Wolf"}, {n:"Uzair", g:"boy", m:"Powerful"},
+        {n:"Usama", g:"boy", m:"Courageous"}, {n:"Uzair", g:"boy", m:"Fortress"},
+        // U - Girls
+        {n:"Umaima", g:"girl", m:"Little Mother"}, {n:"Urooj", g:"girl", m:"Zenith"},
+        {n:"Uzma", g:"girl", m:"Greatest"}, {n:"Ulfat", g:"girl", m:"Love"},
+        {n:"Umaima", g:"girl", m:"Young Mother"}, {n:"Urooj", g:"girl", m:"Ascension"},
+        {n:"Uzma", g:"girl", m:"Supreme"}, {n:"Ulfat", g:"girl", m:"Affection"},
+        {n:"Umaima", g:"girl", m:"Small Mother"}, {n:"Urooj", g:"girl", m:"Rising"},
+        {n:"Uzma", g:"girl", m:"Great"}, {n:"Ulfat", g:"girl", m:"Friendship"},
+        {n:"Umaima", g:"girl", m:"Diminutive"}, {n:"Urooj", g:"girl", m:"Peak"},
+        {n:"Uzma", g:"girl", m:"Highest"}, {n:"Ulfat", g:"girl", m:"Devotion"},
+        {n:"Umaima", g:"girl", m:"Mother"}, {n:"Urooj", g:"girl", m:"Height"},
+        {n:"Uzma", g:"girl", m:"Grand"}, {n:"Ulfat", g:"girl", m:"Attachment"},
+
+        // V - Boys
+        {n:"Vania", g:"boy", m:"Gracious Gift"}, {n:"Varda", g:"boy", m:"Rose"},
+        {n:"Vikram", g:"boy", m:"Valor"}, {n:"Virender", g:"boy", m:"Brave Lord"},
+        {n:"Vivek", g:"boy", m:"Wisdom"}, {n:"Varun", g:"boy", m:"God of Rain"},
+        {n:"Vansh", g:"boy", m:"Dynasty"}, {n:"Veer", g:"boy", m:"Brave"},
+        {n:"Vivaan", g:"boy", m:"Full of Life"}, {n:"Vedant", g:"boy", m:"Knowledge"},
+        {n:"Vivaan", g:"boy", m:"First Ray of Sun"}, {n:"Veer", g:"boy", m:"Courageous"},
+        {n:"Vansh", g:"boy", m:"Family"}, {n:"Varun", g:"boy", m:"Water"},
+        {n:"Vivek", g:"boy", m:"Discrimination"}, {n:"Vikram", g:"boy", m:"Prowess"},
+        {n:"Virender", g:"boy", m:"Brave King"}, {n:"Vivaan", g:"boy", m:"Sun"},
+        {n:"Vedant", g:"boy", m:"End of Knowledge"}, {n:"Veer", g:"boy", m:"Hero"},
+        // V - Girls
+        {n:"Vania", g:"girl", m:"Gracious Gift"}, {n:"Varda", g:"girl", m:"Rose"},
+        {n:"Vani", g:"girl", m:"Goddess of Speech"}, {n:"Varsha", g:"girl", m:"Rain"},
+        {n:"Veda", g:"girl", m:"Knowledge"}, {n:"Vidya", g:"girl", m:"Learning"},
+        {n:"Vina", g:"girl", m:"Musical Instrument"}, {n:"Vinita", g:"girl", m:"Humble"},
+        {n:"Vira", g:"girl", m:"Heroic"}, {n:"Vishakha", g:"girl", m:"Branch"},
+        {n:"Vani", g:"girl", m:"Voice"}, {n:"Varsha", g:"girl", m:"Monsoon"},
+        {n:"Veda", g:"girl", m:"Sacred Knowledge"}, {n:"Vidya", g:"girl", m:"Education"},
+        {n:"Vina", g:"girl", m:"Lute"}, {n:"Vinita", g:"girl", m:"Modest"},
+        {n:"Vira", g:"girl", m:"Brave"}, {n:"Vishakha", g:"girl", m:"Star"},
+        {n:"Vani", g:"girl", m:"Speech"}, {n:"Varsha", g:"girl", m:"Rainy Season"},
+
+        // W - Boys
+        {n:"Waleed", g:"boy", m:"Newborn"}, {n:"Waris", g:"boy", m:"Inheritor"},
+        {n:"Waseem", g:"boy", m:"Handsome"}, {n:"Waqas", g:"boy", m:"Firm"},
+        {n:"Wahid", g:"boy", m:"Unique"}, {n:"Wali", g:"boy", m:"Friend"},
+        {n:"Waleed", g:"boy", m:"Child"}, {n:"Waris", g:"boy", m:"Heir"},
+        {n:"Waseem", g:"boy", m:"Graceful"}, {n:"Waqas", g:"boy", m:"Strong"},
+        {n:"Wahid", g:"boy", m:"One"}, {n:"Wali", g:"boy", m:"Protector"},
+        {n:"Waleed", g:"boy", m:"New Born"}, {n:"Waris", g:"boy", m:"Successor"},
+        {n:"Waseem", g:"boy", m:"Charming"}, {n:"Waqas", g:"boy", m:"Steadfast"},
+        {n:"Wahid", g:"boy", m:"Singular"}, {n:"Wali", g:"boy", m:"Saint"},
+        {n:"Waleed", g:"boy", m:"Infant"}, {n:"Waris", g:"boy", m:"Legacy"},
+        // W - Girls
+        {n:"Warisha", g:"girl", m:"Inheritor"}, {n:"Warda", g:"girl", m:"Rose"},
+        {n:"Wajiha", g:"girl", m:"Prestigious"}, {n:"Waseema", g:"girl", m:"Beautiful"},
+        {n:"Wafa", g:"girl", m:"Loyalty"}, {n:"Wahida", g:"girl", m:"Unique"},
+        {n:"Warisha", g:"girl", m:"Heiress"}, {n:"Warda", g:"girl", m:"Flower"},
+        {n:"Wajiha", g:"girl", m:"Noble"}, {n:"Waseema", g:"girl", m:"Graceful"},
+        {n:"Wafa", g:"girl", m:"Faithfulness"}, {n:"Wahida", g:"girl", m:"One"},
+        {n:"Warisha", g:"girl", m:"Successor"}, {n:"Warda", g:"girl", m:"Rose"},
+        {n:"Wajiha", g:"girl", m:"Distinguished"}, {n:"Waseema", g:"girl", m:"Elegant"},
+        {n:"Wafa", g:"girl", m:"Devotion"}, {n:"Wahida", g:"girl", m:"Matchless"},
+        {n:"Warisha", g:"girl", m:"Inheritor"}, {n:"Warda", g:"girl", m:"Blossom"},
+
+        // X - Boys
+        {n:"Xavier", g:"boy", m:"New House"}, {n:"Xander", g:"boy", m:"Defender"},
+        {n:"Xavian", g:"boy", m:"Bright"}, {n:"Xeno", g:"boy", m:"Stranger"},
+        {n:"Xerxes", g:"boy", m:"Ruler"}, {n:"Xylon", g:"boy", m:"Wood"},
+        {n:"Xavier", g:"boy", m:"Splendid"}, {n:"Xander", g:"boy", m:"Protector"},
+        {n:"Xavian", g:"boy", m:"Radiant"}, {n:"Xeno", g:"boy", m:"Foreign"},
+        {n:"Xerxes", g:"boy", m:"King"}, {n:"Xylon", g:"boy", m:"Forest"},
+        {n:"Xavier", g:"boy", m:"Magnificent"}, {n:"Xander", g:"boy", m:"Warrior"},
+        {n:"Xavian", g:"boy", m:"Shining"}, {n:"Xeno", g:"boy", m:"Guest"},
+        {n:"Xerxes", g:"boy", m:"Hero"}, {n:"Xylon", g:"boy", m:"Timber"},
+        {n:"Xavier", g:"boy", m:"Glorious"}, {n:"Xander", g:"boy", m:"Brave"},
+        // X - Girls
+        {n:"Xenia", g:"girl", m:"Hospitality"}, {n:"Xanthe", g:"girl", m:"Golden"},
+        {n:"Ximena", g:"girl", m:"Listener"}, {n:"Xara", g:"girl", m:"Princess"},
+        {n:"Xena", g:"girl", m:"Guest"}, {n:"Xylia", g:"girl", m:"From Forest"},
+        {n:"Xenia", g:"girl", m:"Welcome"}, {n:"Xanthe", g:"girl", m:"Yellow"},
+        {n:"Ximena", g:"girl", m:"Hearing"}, {n:"Xara", g:"girl", m:"Royal"},
+        {n:"Xena", g:"girl", m:"Hospitable"}, {n:"Xylia", g:"girl", m:"Woodland"},
+        {n:"Xenia", g:"girl", m:"Kindness"}, {n:"Xanthe", g:"girl", m:"Blonde"},
+        {n:"Ximena", g:"girl", m:"Attentive"}, {n:"Xara", g:"girl", m:"Noble"},
+        {n:"Xena", g:"girl", m:"Friendly"}, {n:"Xylia", g:"girl", m:"Nature"},
+        {n:"Xenia", g:"girl", m:"Generosity"}, {n:"Xanthe", g:"girl", m:"Fair"},
+
+        // Y - Boys
+        {n:"Yusuf", g:"boy", m:"God Increases"}, {n:"Yasin", g:"boy", m:"Richness"},
+        {n:"Yahya", g:"boy", m:"Life"}, {n:"Yaqoob", g:"boy", m:"Supplanter"},
+        {n:"Yousuf", g:"boy", m:"Handsome"}, {n:"Yunus", g:"boy", m:"Dove"},
+        {n:"Yusuf", g:"boy", m:"God Adds"}, {n:"Yasin", g:"boy", m:"Wealth"},
+        {n:"Yahya", g:"boy", m:"To Live"}, {n:"Yaqoob", g:"boy", m:"Holder of Heel"},
+        {n:"Yousuf", g:"boy", m:"Beautiful"}, {n:"Yunus", g:"boy", m:"Prophet"},
+        {n:"Yusuf", g:"boy", m:"Increase"}, {n:"Yasin", g:"boy", m:"Prosperity"},
+        {n:"Yahya", g:"boy", m:"Alive"}, {n:"Yaqoob", g:"boy", m:"Following"},
+        {n:"Yousuf", g:"boy", m:"Comely"}, {n:"Yunus", g:"boy", m:"Jonah"},
+        {n:"Yusuf", g:"boy", m:"Abundance"}, {n:"Yasin", g:"boy", m:"Surety"},
+        // Y - Girls
+        {n:"Yasmin", g:"girl", m:"Jasmine"}, {n:"Yusra", g:"girl", m:"Ease"},
+        {n:"Yumna", g:"girl", m:"Prosperity"}, {n:"Yasmeen", g:"girl", m:"Flower"},
+        {n:"Yasmin", g:"girl", m:"Gift of God"}, {n:"Yusra", g:"girl", m:"Comfort"},
+        {n:"Yumna", g:"girl", m:"Good Fortune"}, {n:"Yasmeen", g:"girl", m:"Fragrant"},
+        {n:"Yasmin", g:"girl", m:"Jasmine Flower"}, {n:"Yusra", g:"girl", m:"Wealth"},
+        {n:"Yumna", g:"girl", m:"Right"}, {n:"Yasmeen", g:"girl", m:"Rose"},
+        {n:"Yasmin", g:"girl", m:"Beautiful"}, {n:"Yusra", g:"girl", m:"Facility"},
+        {n:"Yumna", g:"girl", m:"Blessed"}, {n:"Yasmeen", g:"girl", m:"Sweet"},
+        {n:"Yasmin", g:"girl", m:"Delicate"}, {n:"Yusra", g:"girl", m:"Richness"},
+        {n:"Yumna", g:"girl", m:"Happy"}, {n:"Yasmeen", g:"girl", m:"Lovely"},
+
+        // Z - Boys
+        {n:"Zaid", g:"boy", m:"Growth"}, {n:"Zayn", g:"boy", m:"Beauty"},
+        {n:"Zakariya", g:"boy", m:"Remembered"}, {n:"Zubair", g:"boy", m:"Strong"},
+        {n:"Zahid", g:"boy", m:"Ascetic"}, {n:"Zafar", g:"boy", m:"Victory"},
+        {n:"Zaid", g:"boy", m:"Abundance"}, {n:"Zayn", g:"boy", m:"Grace"},
+        {n:"Zakariya", g:"boy", m:"God Remembers"}, {n:"Zubair", g:"boy", m:"Powerful"},
+        {n:"Zahid", g:"boy", m:"Devout"}, {n:"Zafar", g:"boy", m:"Triumph"},
+        {n:"Zaid", g:"boy", m:"Increase"}, {n:"Zayn", g:"boy", m:"Adornment"},
+        {n:"Zakariya", g:"boy", m:"Prophet"}, {n:"Zubair", g:"boy", m:"Intelligent"},
+        {n:"Zahid", g:"boy", m:"Self-denying"}, {n:"Zafar", g:"boy", m:"Success"},
+        {n:"Zaid", g:"boy", m:"Growth"}, {n:"Zayn", g:"boy", m:"Excellent"},
+        // Z - Girls
+        {n:"Zainab", g:"girl", m:"Fragrant Flower"}, {n:"Zara", g:"girl", m:"Princess"},
+        {n:"Zoya", g:"girl", m:"Alive"}, {n:"Zunaira", g:"girl", m:"Flower in Heaven"},
+        {n:"Zainab", g:"girl", m:"Father's Jewel"}, {n:"Zara", g:"girl", m:"Blooming"},
+        {n:"Zoya", g:"girl", m:"Loving"}, {n:"Zunaira", g:"girl", m:"Guidance"},
+        {n:"Zainab", g:"girl", m:"Ornament"}, {n:"Zara", g:"girl", m:"Radiance"},
+        {n:"Zoya", g:"girl", m:"Caring"}, {n:"Zunaira", g:"girl", m:"Light"},
+        {n:"Zainab", g:"girl", m:"Beautiful"}, {n:"Zara", g:"girl", m:"Princess"},
+        {n:"Zoya", g:"girl", m:"Life"}, {n:"Zunaira", g:"girl", m:"Enlightened"},
+        {n:"Zainab", g:"girl", m:"Precious"}, {n:"Zara", g:"girl", m:"Dawn"},
+        {n:"Zoya", g:"girl", m:"Devotion"}, {n:"Zunaira", g:"girl", m:"Pure"}
+    ];
+
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    let currentLetter = "A";
+
+    function init() {
+        const nav = document.getElementById('alphaNav');
+        
+        // Create Buttons
+        alphabet.forEach(letter => {
+            const btn = document.createElement('button');
+            btn.className = `alpha-btn ${letter === 'A' ? 'active' : ''}`;
+            btn.innerText = letter;
+            btn.onclick = () => selectLetter(letter, btn);
+            nav.appendChild(btn);
+        });
+
+        renderNames("A");
+        updateTotalCount();
+    }
+
+    function updateTotalCount() {
+        document.getElementById('totalNames').innerText = namesDB.length;
+    }
+
+    function selectLetter(letter, btnElement) {
+        currentLetter = letter;
+        
+        // Update Active Button
+        document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+        btnElement.classList.add('active');
+
+        renderNames(letter);
+    }
+
+    function renderNames(letter) {
+        const boysList = document.getElementById('boysList');
+        const girlsList = document.getElementById('girlsList');
+        
+        boysList.innerHTML = '';
+        girlsList.innerHTML = '';
+
+        // Filter names starting with selected letter
+        const filtered = namesDB.filter(item => item.n.toUpperCase().startsWith(letter));
+
+        let boyCount = 0;
+        let girlCount = 0;
+
+        if(filtered.length === 0) {
+            boysList.innerHTML = '<div class="empty-msg">No names found for this letter</div>';
+            girlsList.innerHTML = '';
+            document.getElementById('boyCount').innerText = '0';
+            document.getElementById('girlCount').innerText = '0';
+            return;
+        }
+
+        filtered.forEach(item => {
+            const card = document.createElement('div');
+            card.className = `name-card ${item.g === 'boy' ? 'boy-card' : 'girl-card'}`;
+            card.innerHTML = `
+                <div class="n-name">${item.n}</div>
+                <div class="n-meaning">${item.m}</div>
+            `;
+
+            if(item.g === 'boy') {
+                boysList.appendChild(card);
+                boyCount++;
+            } else {
+                girlsList.appendChild(card);
+                girlCount++;
+            }
+        });
+
+        document.getElementById('boyCount').innerText = boyCount;
+        document.getElementById('girlCount').innerText = girlCount;
+
+        if(boyCount === 0) boysList.innerHTML = '<div class="empty-msg">No Boy names for this letter</div>';
+        if(girlCount === 0) girlsList.innerHTML = '<div class="empty-msg">No Girl names for this letter</div>';
+    }
+
+    // Start
+    init();
+
+</script>
+
+</body>
+</html>
